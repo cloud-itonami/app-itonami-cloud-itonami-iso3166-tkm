@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-tkm
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tkmmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-tkm")
+  (:iri-base "https://itonami.cloud/ns/tkm-market-entry-compliance#")
+
+  (class :tkm-market-entry-compliance/RegistrationFact
+    (:extends [:kotoba/Resource])
+    (:implements [:tkm-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tkm-market-entry-compliance/factId)
+    (:required [:tkm-market-entry-compliance/factId :tkm-market-entry-compliance/checkDescription :tkm-market-entry-compliance/ownerAuthority :tkm-market-entry-compliance/confidenceLevel :tkm-market-entry-compliance/sourceCitation :tkm-market-entry-compliance/isIndependentlyCorroborated :tkm-market-entry-compliance/recordedAt])
+    (:invariant "confidenceLevel is not null AND sourceCitation is not empty")
+    (:meaning "Enforces that every RegistrationFact must carry an explicit confidence level and a non-empty source citation before being linked to a Compli"))
+
+  (class :tkm-market-entry-compliance/ComplianceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:tkm-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tkm-market-entry-compliance/checkId)
+    (:required [:tkm-market-entry-compliance/checkId :tkm-market-entry-compliance/checkName :tkm-market-entry-compliance/requiredEvidence :tkm-market-entry-compliance/passRate :tkm-market-entry-compliance/isActive :tkm-market-entry-compliance/lastEvaluatedAt :tkm-market-entry-compliance/factId])
+    (:invariant "outcome in [commit, hold] implies a corresponding AuditLedgerEntry exists")
+    (:meaning "Ensures that once a GovernorDecision reaches a terminal outcome (commit or hold), it cannot be modified and must be recorded in the audit le"))
+
+  (class :tkm-market-entry-compliance/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:tkm-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tkm-market-entry-compliance/decisionId)
+    (:required [:tkm-market-entry-compliance/decisionId :tkm-market-entry-compliance/outcome :tkm-market-entry-compliance/graphPhase :tkm-market-entry-compliance/confidenceScore :tkm-market-entry-compliance/requiresApproval :tkm-market-entry-compliance/decidedAt :tkm-market-entry-compliance/ledgerEntryId])
+    (:invariant "isImmutable = true implies no subsequent mutation is permitted")
+    (:meaning "Guarantees that AuditLedgerEntry records are append-only and cannot be altered after being sealed."))
+
+  (class :tkm-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tkm-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tkm-market-entry-compliance/ledgerEntryId)
+    (:required [:tkm-market-entry-compliance/ledgerEntryId :tkm-market-entry-compliance/eventName :tkm-market-entry-compliance/eventPayload :tkm-market-entry-compliance/actorId :tkm-market-entry-compliance/isImmutable :tkm-market-entry-compliance/appendedAt :tkm-market-entry-compliance/applicationId])
+    (:invariant "currentStatus is consistent with the most recent linked GovernorDecision graphPhase")
+    (:meaning "Maintains that a MarketEntryApplication's currentStatus always reflects the latest GovernorDecision outcome and that no application skips pi"))
+
+  (class :tkm-market-entry-compliance/MarketEntryApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:tkm-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tkm-market-entry-compliance/applicationId)
+    (:required [:tkm-market-entry-compliance/applicationId :tkm-market-entry-compliance/applicantName :tkm-market-entry-compliance/registrationJurisdiction :tkm-market-entry-compliance/submissionDate :tkm-market-entry-compliance/currentStatus :tkm-market-entry-compliance/isApproved :tkm-market-entry-compliance/decisionId])
+    (:invariant "isActive = true AND lastVerifiedAt is not null")
+    (:meaning "Ensures that only active and verified ProcurementFramework records are used as governing references in ComplianceCheck evaluations."))
+
+  (class :tkm-market-entry-compliance/ProcurementFramework
+    (:extends [:kotoba/Resource])
+    (:implements [:tkm-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tkm-market-entry-compliance/frameworkId)
+    (:required [:tkm-market-entry-compliance/frameworkId :tkm-market-entry-compliance/frameworkName :tkm-market-entry-compliance/enactmentYear :tkm-market-entry-compliance/confidenceLevel :tkm-market-entry-compliance/isActive :tkm-market-entry-compliance/lastVerifiedAt :tkm-market-entry-compliance/checkId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Turkmenistan legal or regulatory framework governing public procurement, such as the 2014 Law on Tenders."))
+
+  (relation :tkm-market-entry-compliance/supportsComplianceCheck
+    (:from :tkm-market-entry-compliance/RegistrationFact)
+    (:to :tkm-market-entry-compliance/ComplianceCheck)
+    (:foreign-key :tkm-market-entry-compliance/factId))
+
+  (relation :tkm-market-entry-compliance/evaluatesApplication
+    (:from :tkm-market-entry-compliance/GovernorDecision)
+    (:to :tkm-market-entry-compliance/MarketEntryApplication)
+    (:foreign-key :tkm-market-entry-compliance/decisionId))
+
+  (relation :tkm-market-entry-compliance/recordsDecision
+    (:from :tkm-market-entry-compliance/AuditLedgerEntry)
+    (:to :tkm-market-entry-compliance/GovernorDecision)
+    (:foreign-key :tkm-market-entry-compliance/ledgerEntryId))
+
+  (relation :tkm-market-entry-compliance/governsProcurement
+    (:from :tkm-market-entry-compliance/ComplianceCheck)
+    (:to :tkm-market-entry-compliance/ProcurementFramework)
+    (:foreign-key :tkm-market-entry-compliance/checkId))
+
+  (relation :tkm-market-entry-compliance/triggersLedgerEntry
+    (:from :tkm-market-entry-compliance/MarketEntryApplication)
+    (:to :tkm-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :tkm-market-entry-compliance/applicationId))
+
+  (action :tkm-market-entry-compliance/register-compliance-fact
+    (:target :tkm-market-entry-compliance/RegistrationFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new independently-corroborated compliance fact for the Turkmenistan market-entry surface, assigning a confidence level and source authority."))
+
+  (action :tkm-market-entry-compliance/evaluate-market-entry
+    (:target :tkm-market-entry-compliance/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers the Market-Entry Compliance Governor StateGraph to evaluate a market entry application through the intake-advise-govern-decide pipeline."))
+
+  (action :tkm-market-entry-compliance/append-audit-entry
+    (:target :tkm-market-entry-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the append-only audit ledger, recording a state transition or decision event."))
+
+  (action :tkm-market-entry-compliance/submit-market-application
+    (:target :tkm-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new market entry application into the compliance pipeline for evaluation against Turkmenistan registration and procurement requirements."))
+
+  (action :tkm-market-entry-compliance/verify-procurement-framework
+    (:target :tkm-market-entry-compliance/ProcurementFramework)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verifies the accuracy and current status of a Turkmenistan procurement legal framework, updating its confidence level and verification timestamp."))
+
+)
