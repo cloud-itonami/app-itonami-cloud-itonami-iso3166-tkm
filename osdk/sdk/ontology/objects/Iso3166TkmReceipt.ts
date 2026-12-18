@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceCheck } from './ComplianceCheck.js';
+import type { Iso3166TkmSchemeEntry } from './Iso3166TkmSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegistrationFact {
+export namespace Iso3166TkmReceipt {
   export type PropertyKeys =
-    | 'checkDescription'
-    | 'confidenceLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'factId'
     | 'governanceStatus'
-    | 'isIndependentlyCorroborated'
-    | 'ownerAuthority'
-    | 'recordedAt'
-    | 'sourceCitation'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supportedChecks: ComplianceCheck.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166TkmSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckDescription'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConfidenceLevel'
-     */
-    readonly confidenceLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +64,45 @@ export namespace RegistrationFact {
     /**
      *   property status: active
      *
-     *   display name: 'FactId'
-     */
-    readonly factId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsIndependentlyCorroborated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isIndependentlyCorroborated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OwnerAuthority'
+     *   display name: 'ReceiptId'
      */
-    readonly ownerAuthority: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceCitation'
+     *   display name: 'RootCid'
      */
-    readonly sourceCitation: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace RegistrationFact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegistrationFact, RegistrationFact.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TkmReceipt, Iso3166TkmReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistrationFact.Props = keyof RegistrationFact.Props,
-  > = $Osdk.Instance<RegistrationFact, OPTIONS, K>;
+    K extends keyof Iso3166TkmReceipt.Props = keyof Iso3166TkmReceipt.Props,
+  > = $Osdk.Instance<Iso3166TkmReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistrationFact.Props = keyof RegistrationFact.Props,
+    K extends keyof Iso3166TkmReceipt.Props = keyof Iso3166TkmReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegistrationFact extends $ObjectTypeDefinition {
+export interface Iso3166TkmReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegistrationFact';
-  primaryKeyApiName: 'factId';
+  apiName: 'Iso3166TkmReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegistrationFact.ObjectSet;
-    props: RegistrationFact.Props;
-    linksType: RegistrationFact.Links;
-    strictProps: RegistrationFact.StrictProps;
-    requiredProps: 'factId';
-    apiName: 'RegistrationFact';
-    description: "An independently-corroborated fact about Turkmenistan's market-entry compliance surface, each carrying an explicit confidence rating and source authority.";
-    displayName: 'Registration Fact';
+    objectSet: Iso3166TkmReceipt.ObjectSet;
+    props: Iso3166TkmReceipt.Props;
+    linksType: Iso3166TkmReceipt.Links;
+    strictProps: Iso3166TkmReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166TkmReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-TKM.';
+    displayName: 'ISO3166-TKM Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface RegistrationFact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedChecks: $ObjectMetadata.Link<ComplianceCheck, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166TkmSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'factId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckDescription'
+       *   display name: 'CanonicalTargetId'
        */
-      checkDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConfidenceLevel'
-       */
-      confidenceLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +199,45 @@ export interface RegistrationFact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FactId'
-       */
-      factId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsIndependentlyCorroborated'
+       *   display name: 'OntologyVerificationState'
        */
-      isIndependentlyCorroborated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OwnerAuthority'
+       *   display name: 'ReceiptId'
        */
-      ownerAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceCitation'
+       *   display name: 'RootCid'
        */
-      sourceCitation: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface RegistrationFact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegistrationFact';
+    rid: 'ri.Iso3166TkmReceipt';
     status: 'ACTIVE';
-    titleProperty: 'factId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegistrationFact = {
+export const Iso3166TkmReceipt = {
   type: 'object',
-  apiName: 'RegistrationFact',
+  apiName: 'Iso3166TkmReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'factId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegistrationFact',
+    rid: 'ri.Iso3166TkmReceipt',
   },
-} satisfies RegistrationFact & { internalDoNotUseMetadata: { rid: string } } as RegistrationFact;
+} satisfies Iso3166TkmReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166TkmReceipt;
